@@ -1,4 +1,4 @@
-#test for header and sequence.
+
 
 from sequence_analyser import (
     read_fasta,count_bases,

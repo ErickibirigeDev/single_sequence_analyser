@@ -93,17 +93,21 @@ def validate_sequence(sequence:str)-> None:
   Raises:
        ValueError: if the sequence is empty or contains invalid characters.
   """
+  #Define the four accepted DNA bases
   valid_bases = "ATGC"
 
   if not sequence:
     raise ValueError("The DNA sequence is empty")
 
+#Create an empty list to store invalid characters
   invalid_bases = []
 
   for base in sequence:
+    #Find characters that are invalid and not already recorded
     if base not in valid_bases and base not in invalid_bases:
       invalid_bases.append(base)
 
+#if invalid characters are found, prepare an error message
   if invalid_bases:
     invalid_characters = ", ".join(invalid_bases)
 
@@ -189,7 +193,7 @@ def classify_gc_content(gc_percentage:float)-> str:
   moderate, or high categories.
   Args:
       gc_percentage(float): GC percentage expressed as a value
-       between 0 and 100, not as frcation.
+       between 0 and 100, not as fraction.
   Returns:
       str: GC content classification:
           -Low: below 40%
@@ -198,9 +202,10 @@ def classify_gc_content(gc_percentage:float)-> str:
   Raises:
        ValueError: if the GC percentage is outside the range 0-100.
   Note:
-     These cut -offs are a rough convection for classisfication
+     These cut-offs are a rough convention for classification
      and are not a universal biological standard.
   """
+
   if not 0 <= gc_percentage <= 100:
     raise ValueError(
       f"GC percentage must be between 0 and 100, "
@@ -227,12 +232,14 @@ def analyse_sequence(sequence:str)->dict:
       ValueError:if the sequence is empty,passed through from
       calculate_gc_content().
   """
+
   length = len(sequence)
   base_counts = count_bases(sequence)
   gc_content = calculate_gc_content(sequence)
   at_content = 100 - gc_content
   gc_class = classify_gc_content(gc_content)
   base_percentages = {}
+
   for base,count in base_counts.items():
     percentage = (count/length)*100
     base_percentages[base] = percentage
