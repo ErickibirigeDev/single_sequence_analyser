@@ -1,4 +1,6 @@
-
+# Tests for sequence_analyser.py
+# Run from the project folder with: python test_sequence_analyser.py
+# Prints "All tests passed." If every check succeeds.
 
 from sequence_analyser import (
     read_fasta,count_bases,
