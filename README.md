@@ -29,7 +29,7 @@ generic type hints such as `tuple[str, str]`.
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ErickibirigeDev/single_sequence_analyser
 ```
 
 Alternatively, download the repository as a ZIP file and extract it.
