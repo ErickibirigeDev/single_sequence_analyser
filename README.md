@@ -95,11 +95,11 @@ GCTAGCTAGCATCGATCGTA
 
 ## GC Content Classification
 
-Classification               GC content 
-
- Low                           Below 40% 
- Moderate                      40% to 60%
- High                          Above 60% 
+| Classification | GC content |
+| --- | --- |
+| Low | Below 40% |
+| Moderate | 40% to 60% |
+| High | Above 60% |
 
 Exactly 40% and 60% count as Moderate.
 
@@ -110,16 +110,13 @@ They are not universal biological standards.
 
 The analyser was tested on real FASTA sequences from NCBI.
 
-
-| Input             | Accession     | Length (bp) | GC      | Class   
-
-| SARS-CoV-2        | [NC_045512.2] | 29,903      | 37.97%  | Low     
-| Human
- mitochondrion      | [CP139510.1]  | 16,570      | 44.41%  | Moderate 
-| Phage lambda      | [NC_001416.1] | 48,502      | 49.86%  | Moderate 
-| *E. coli* K-12    | [NC_000913.3] | 4,641,652   | 50.79%  | Moderate 
-| *M. tuberculosis*
-   H37Rv            |[NC_000962.3]  | 4,411,532   | 65.61%  | High 
+| Input | Accession | Length (bp) | GC | Class |
+| --- | --- | ---: | ---: | --- |
+| SARS-CoV-2 | NC_045512.2 | 29,903 | 37.97% | Low |
+| Human mitochondrion | CP139510.1 | 16,570 | 44.41% | Moderate |
+| Phage lambda | NC_001416.1 | 48,502 | 49.86% | Moderate |
+| *E. coli* K-12 | NC_000913.3 | 4,641,652 | 50.79% | Moderate |
+| *M. tuberculosis* H37Rv | NC_000962.3 | 4,411,532 | 65.61% | High |
 
 The two bacterial genomes (about 4.4–4.6 Mb) each processed in 
 under one second on the test laptop described below, using Python 3.14.2. 
@@ -127,14 +124,14 @@ Runtime varies with the computer and its environment.
 
 ## Tested Environment
 
-| Item             | Details 
-
-| Laptop           | HP EliteBook x360 830 G8 Notebook PC 
-| Processor        | 11th Gen Intel Core i5-1135G7 @ 2.40 GHz 
-| Memory           | 16 GB RAM (15.69 GB usable) 
-| Operating system | Windows 11, 64-bit 
-| Terminal         | PowerShell in Visual Studio Code 
-| Python           | 3.14.2 
+| Item | Details |
+| --- | --- |
+| Laptop | HP EliteBook x360 830 G8 Notebook PC |
+| Processor | 11th Gen Intel Core i5-1135G7 @ 2.40 GHz |
+| Memory | 16 GB RAM (15.69 GB usable) |
+| Operating system | Windows 11, 64-bit |
+| Terminal | PowerShell in Visual Studio Code |
+| Python | 3.14.2 |
 
 ## Limitations
 
@@ -152,14 +149,11 @@ FASTA file was rejected because it contained characters outside A, C, G and T.
 Open a terminal in the project folder and run:
 
 ```bash
-python test_sequence_analyser.py
+python -m unittest discover -s tests -v
 ```
 
-Expected output:
-
-```text
-All tests passed.
-```
+This uses Python's built-in `unittest` module, so no extra packages are needed.
+The test runner reports the number of tests and finishes with `OK` when they pass.
 
 ## Project Structure
 
@@ -171,10 +165,10 @@ single_sequence_analyser/
 │   ├── mito_CP139510.fasta
 │   ├── phage_lambda.fasta
 │   └── sarscov2_wuhan.fasta
-├── tests/
-│   └── fixtures/
 ├── sequence_analyser.py
-├── test_sequence_analyser.py
+├── tests/
+│   ├── fixtures/
+│   └── test_sequence_analyser.py
 ├── LICENSE
 ├── .gitignore
 └── README.md
